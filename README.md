@@ -1,56 +1,28 @@
-# Welcome to your Expo app 👋
+# Personal Expense Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A local relational mobile application built with [Expo](https://expo.dev), React Native, and [`expo-sqlite`](https://docs.expo.dev/versions/latest/sdk/sqlite/) as part of **Mobile Application Development — Practical Tutorial 08: Local Relational Storage with SQLite**.
 
-## Get started
+## Overview
 
-1. Install dependencies
+During this lab session, we built a **Personal Expense Tracker** app that stores and manages user expenses locally on the device using an SQLite database initialized via `SQLiteProvider`. The application supports adding, editing, deleting, searching, and category-filtering expenses while calculating real-time spending totals using SQL aggregate queries.
 
-   ```bash
-   npm install
-   ```
+## Features Built
 
-2. Start the app
+- **SQLite Database Initialization & Schema:** Initializes `expenses.db` on app startup using `SQLiteProvider` and creates the `expenses` table (`id`, `title`, `amount`, `category`, `date`) with `PRIMARY KEY AUTOINCREMENT` and `NOT NULL` constraints via `db.execAsync()`.
+- **Parameterized CRUD Operations:** Uses `db.runAsync()` with `?` placeholders and input validation to safely create (`INSERT`), update (`UPDATE`), and delete (`DELETE`) expense records without SQL injection or special-character crashes.
+- **Real-Time Filtering, Search & Aggregation:** Uses parameterized `WHERE` and `LIKE` clauses with `db.getAllAsync()` to filter expenses by category (`All`, `Food`, `Transport`, `Bills`, `Other`) and title, and computes dynamic totals via `SUM(amount)` using `db.getFirstAsync()`.
+- **Interactive Add & Edit Workflow:** Allows users to add new expenses, tap any existing expense card to populate the form and switch to edit mode (`Update Expense` / `Cancel`), and delete entries with instant UI state synchronization.
 
-   ```bash
-   npx expo start
-   ```
+## Project Structure
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```text
+PersonalExpenceTracker/
+├── db/
+│   └── database.ts        # SQLite initialization, schema, CRUD helpers, filtering & SUM queries
+├── src/
+│   └── app/
+│       ├── _layout.tsx    # Wraps the navigation stack in SQLiteProvider
+│       └── index.tsx      # Main Expense Tracker UI, state management & StyleSheet
+├── Output_Screens/        # Output screenshots from testing the application
+├── package.json
+└── README.md
